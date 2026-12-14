@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d5a345">
+  <meta name="description" content="Jelajahi harapan hidup, populasi, dan PDB per kapita di 142 negara melalui dashboard interaktif Gapminder 1952–2007.">
+  <title>Atlas Kehidupan — Dashboard Gapminder</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/chart.umd.js" defer></script>
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="Atlas Kehidupan, beranda"><img src="favicon.svg" width="36" height="36" alt=""><span>atlas<span class="brand-dot">.</span><small>KEHIDUPAN</small></span></a>
+    <p class="nav-label">Ruang eksplorasi</p>
+    <nav aria-label="Navigasi utama">
+      <a class="nav-link active" href="#ringkasan"><span aria-hidden="true">◫</span> Ringkasan</a>
+      <a class="nav-link" href="#visualisasi"><span aria-hidden="true">↗</span> Visualisasi</a>
+      <a class="nav-link" href="#data-negara"><span aria-hidden="true">▤</span> Data negara</a>
+      <a class="nav-link" href="#tentang"><span aria-hidden="true">ⓘ</span> Tentang dataset</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="dataset-dot"></span> Dataset terbuka<p>Gapminder · 1952–2007</p><small>Visualisasi Data Berbasis Web</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Eksplorasi data <span class="breadcrumb">/</span> <strong>Ringkasan dunia</strong></span><a href="https://github.com/plotly/datasets/blob/master/gapminderDataFiveYear.csv" target="_blank" rel="noopener noreferrer">Sumber data <span aria-hidden="true">↗</span></a></header>
+    <main id="main">
+      <section id="ringkasan" class="intro">
+        <div><div class="intro-label"><span class="tiny-globe" aria-hidden="true">◎</span> DUNIA DALAM DATA</div><h1>Atlas Kehidupan</h1><p>Melihat bagaimana dunia tumbuh dan hidup lebih lama.</p></div>
+        <button class="button" id="download" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></svg> Unduh CSV</button>
+      </section>
+      <section class="filterbar" aria-label="Filter dashboard">
+        <div class="filter-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10m-7 5h4"/></svg><span>Atur tampilan</span></div>
+        <label for="year">Tahun <select id="year" disabled><option value="2007">2007</option></select></label>
+        <label for="continent">Wilayah <select id="continent" disabled><option value="all">Semua benua</option></select></label>
+        <button class="reset" id="reset" disabled>Reset filter <span aria-hidden="true">↺</span></button>
+      </section>
+      <div id="status" class="status" role="status" aria-live="polite">Memuat dataset Gapminder…</div>
+      <div class="error" id="error" role="alert" hidden><strong>Data belum dapat dimuat.</strong><p id="error-detail"></p><button class="button" id="retry">Coba lagi</button></div>
+      <div id="dashboard" aria-busy="true">
+        <section class="metrics" aria-label="Ringkasan statistik">
+          <article><p>Negara dalam cakupan</p><strong id="country-count">—</strong><small id="country-note">5 benua dalam dataset</small></article>
+          <article><p>Total populasi <span class="unit">jiwa</span></p><strong id="population">—</strong><small>Jumlah penduduk dalam cakupan</small></article>
+          <article><p>Rata-rata harapan hidup</p><strong><span id="life-expectancy">—</span> <span class="value-unit">tahun</span></strong><small>Rata-rata sederhana antarnegara</small></article>
+          <article><p>Perubahan sejak 1952</p><strong class="positive" id="life-change">—</strong><small>Perubahan rata-rata harapan hidup</small></article>
+        </section>
+        <div class="section-heading" id="visualisasi"><h2>Gambaran dunia</h2><span id="scope-label">Semua benua · 2007</span></div>
+        <div class="trend-grid">
+          <section class="panel trend-panel" aria-labelledby="trend-title">
+            <div class="panel-heading"><div><h3 id="trend-title">Hidup lebih lama, dari waktu ke waktu</h3><p>Rata-rata harapan hidup per benua, 1952–2007</p></div><span class="chart-tag">Line chart</span></div>
+            <div class="chart-wrap line-wrap"><canvas id="line-chart" role="img" aria-label="Grafik garis rata-rata harapan hidup menurut benua dari 1952 hingga 2007. Nilai tersedia pada tabel tren di bawah."></canvas></div>
+            <div class="legend" id="line-legend" aria-label="Legenda benua"></div>
+            <details class="chart-data"><summary>Lihat angka tren</summary><div class="table-scroll"><table><caption class="sr-only">Rata-rata harapan hidup per benua dalam tahun</caption><thead id="trend-head"></thead><tbody id="trend-body"></tbody></table></div></details>
+          </section>
+          <aside class="insight" aria-labelledby="insight-title"><div class="insight-label"><span aria-hidden="true">✧</span> Cerita di balik angka</div><h3 id="insight-title">Dunia terus berubah.</h3><p id="insight-copy">Pilih tahun dan wilayah untuk melihat cerita dalam data.</p><div class="insight-divider"></div><p class="insight-foot">Satu angka, banyak cerita.</p><p class="insight-caption">Rata-rata dapat menyembunyikan perbedaan antarnegara. Jelajahi datanya lebih dekat.</p><a href="#data-negara">Jelajahi data negara <span aria-hidden="true">↗</span></a></aside>
+        </div>
+        <div class="charts-grid">
+          <section class="panel" aria-labelledby="bar-title"><div class="panel-heading"><div><h3 id="bar-title">Harapan hidup antar benua</h3><p id="bar-subtitle">Perbandingan rata-rata sederhana, dalam tahun</p></div><span class="chart-tag">Bar chart</span></div><label class="metric-picker" for="bar-metric">Bandingkan <select id="bar-metric"><option value="lifeExp">Harapan hidup</option><option value="gdpPercap">PDB per kapita</option></select></label><div class="chart-wrap bar-wrap"><canvas id="bar-chart" role="img" aria-label="Grafik batang perbandingan harapan hidup. Nilai tersedia pada tabel perbandingan."></canvas></div><details class="chart-data"><summary>Lihat angka perbandingan</summary><div class="table-scroll"><table><caption class="sr-only">Angka perbandingan kategori</caption><thead><tr><th scope="col">Kategori</th><th scope="col" id="bar-unit">Harapan hidup (tahun)</th></tr></thead><tbody id="bar-body"></tbody></table></div></details></section>
+          <section class="panel" aria-labelledby="pie-title"><div class="panel-heading"><div><h3 id="pie-title">Di mana kita tinggal?</h3><p id="pie-subtitle">Proporsi populasi menurut benua</p></div><span class="chart-tag">Pie chart</span></div><div class="pie-layout"><div class="chart-wrap pie-wrap"><canvas id="pie-chart" role="img" aria-label="Grafik pie komposisi populasi. Persentase dan jumlah penduduk tersedia dalam legenda."></canvas></div><ul class="pie-legend" id="pie-legend" aria-label="Komposisi populasi"></ul></div><p class="chart-note" id="pie-note">Persentase dihitung dari populasi negara dalam dataset.</p></section>
+        </div>
+        <section class="panel country-panel" id="data-negara" aria-labelledby="table-title"><div class="panel-heading"><div><h2 id="table-title">Kenali setiap negara</h2><p>Angka di balik visualisasi. Telusuri dan bandingkan.</p></div><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input type="search" id="search" placeholder="Cari negara…" aria-label="Cari nama negara pada tabel"></label></div><div class="table-scroll"><table id="country-table"><caption class="sr-only">Data negara sesuai filter tahun dan benua. Klik judul kolom untuk mengurutkan.</caption><thead><tr><th scope="col" aria-sort="ascending"><button data-sort="country">Negara <span>↑</span></button></th><th scope="col" aria-sort="none"><button data-sort="continent">Benua <span>↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="pop">Populasi <span>↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="lifeExp">Harapan hidup <span>↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="gdpPercap">PDB / kapita <span>↕</span></button></th></tr></thead><tbody id="country-body"></tbody></table></div><p class="empty" id="empty" hidden>Tidak ada negara yang cocok. Coba kata pencarian lain.</p><div class="table-footer"><span id="table-count" role="status">Memuat data…</span><div><button id="previous" class="page-button" aria-label="Halaman sebelumnya" disabled>←</button><span id="page-label">1 / 1</span><button id="next" class="page-button" aria-label="Halaman berikutnya" disabled>→</button></div></div></section>
+      </div>
+      <section id="tentang" class="about"><div><h2>Data terbuka, perspektif lebih luas.</h2><p>Dataset Gapminder berisi 1.704 observasi dari 142 negara, 5 benua, dan 12 tahun pengamatan (1952–2007). Data historis ini bukan gambaran kondisi terkini.</p></div><details><summary>Sumber & cara membaca data</summary><p>Sumber: <a href="https://github.com/plotly/datasets/blob/master/gapminderDataFiveYear.csv" target="_blank" rel="noopener noreferrer">Gapminder melalui Plotly ↗</a>. Rata-rata harapan hidup dan PDB dihitung sederhana antarnegara, tanpa bobot populasi. PDB per kapita menggunakan dolar internasional tersesuaikan PPP dalam dataset historis, bukan kurs dolar saat ini.</p><p>Populasi hanya mencakup negara yang tersedia. Kategori benua mengikuti sumber; Amerika Utara dan Selatan digabung sebagai Amerika. Filter tahun mengubah ringkasan, bar chart, pie chart, dan tabel. Line chart selalu menampilkan seluruh periode dengan tahun terpilih sebagai penanda.</p></details></section>
+      <footer><span><strong>atlas.</strong> Kehidupan dalam data.</span><span>HTML · CSS · JavaScript · Chart.js</span></footer>
+    </main>
+  </div>
+</body>
+</html>

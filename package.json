@@ -1,0 +1,15 @@
+{
+  "name": "atlas-kehidupan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dashboard interaktif Gapminder dengan HTML, CSS, JavaScript dan Chart.js",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/data.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2"
+  }
+}

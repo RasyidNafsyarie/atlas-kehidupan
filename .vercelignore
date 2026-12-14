@@ -1,0 +1,16 @@
+.git
+node_modules
+tests
+scripts
+screenshots
+test-results
+playwright-report
+playwright.config.js
+PRODUCT.md
+DESIGN.md
+README.md
+package-lock.json
+package.json
+.impeccable
+.gemini
+.codex

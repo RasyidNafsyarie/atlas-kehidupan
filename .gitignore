@@ -1,0 +1,12 @@
+node_modules/
+.vercel/
+test-results/
+playwright-report/
+.env*
+!.env.example
+.impeccable/
+*.log
+.gemini/
+.codex/
+scripts/github-account.mjs
+scripts/publish-github.mjs
