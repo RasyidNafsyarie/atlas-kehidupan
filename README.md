@@ -15,24 +15,24 @@ Data berasal dari **Gapminder**, melalui [koleksi dataset publik Plotly](https:/
 
 Dataset memuat **1.704 baris observasi, 142 negara, 5 benua, dan 12 tahun pengamatan**, yaitu 1952–2007 dengan interval lima tahun. Lihat juga [dokumentasi dataset Gapminder](https://github.com/jennybc/gapminder) dan [portal data Gapminder](https://www.gapminder.org/data/).
 
-| Kolom | Keterangan |
-|---|---|
-| `country` | Nama negara mengikuti sumber, dalam bahasa Inggris |
-| `year` | Tahun pengamatan |
-| `pop` | Jumlah penduduk, dalam jiwa |
-| `continent` | Benua: Asia, Europe, Africa, Americas, Oceania |
-| `lifeExp` | Harapan hidup saat lahir, dalam tahun |
+| Kolom       | Keterangan                                                                 |
+| ----------- | -------------------------------------------------------------------------- |
+| `country`   | Nama negara mengikuti sumber, dalam bahasa Inggris                         |
+| `year`      | Tahun pengamatan                                                           |
+| `pop`       | Jumlah penduduk, dalam jiwa                                                |
+| `continent` | Benua: Asia, Europe, Africa, Americas, Oceania                             |
+| `lifeExp`   | Harapan hidup saat lahir, dalam tahun                                      |
 | `gdpPercap` | PDB per kapita, dolar internasional tersesuaikan PPP pada dataset historis |
 
 Data ini bersifat historis dan tidak mewakili kondisi dunia terkini. Populasi yang ditampilkan merupakan jumlah negara dalam dataset, bukan seluruh populasi dunia. Rata-rata harapan hidup dan PDB dihitung **sederhana antarnegara tanpa bobot populasi**. Nilai PDB tidak boleh ditafsirkan sebagai dolar nominal atau kurs saat ini. Amerika Utara dan Selatan digabung sebagai Amerika sesuai sumber.
 
 ## Visualisasi
 
-| Jenis | Isi dan cara membaca |
-|---|---|
-| **Line chart** | Tren rata-rata harapan hidup setiap benua sepanjang 1952–2007. Sumbu X adalah tahun, sumbu Y adalah harapan hidup (tahun). Garis putus-putus menandai tahun terpilih. Filter benua membatasi seri, sedangkan filter tahun mempertahankan seluruh tren. |
-| **Bar chart** | Perbandingan rata-rata harapan hidup antar benua pada tahun terpilih. Kontrol metrik dapat beralih ke PDB per kapita. Saat satu benua dipilih, grafik menampilkan maksimal 10 negara dengan nilai tertinggi di benua tersebut. Sumbu nilai selalu dimulai dari nol. |
-| **Pie chart** | Komposisi populasi antar benua pada tahun terpilih. Saat satu benua dipilih, tampil lima negara berpopulasi terbesar dan kategori negara lainnya bila ada. Legenda memuat persentase serta jumlah penduduk. |
+| Jenis          | Isi dan cara membaca                                                                                                                                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Line chart** | Tren rata-rata harapan hidup setiap benua sepanjang 1952–2007. Sumbu X adalah tahun, sumbu Y adalah harapan hidup (tahun). Garis putus-putus menandai tahun terpilih. Filter benua membatasi seri, sedangkan filter tahun mempertahankan seluruh tren.              |
+| **Bar chart**  | Perbandingan rata-rata harapan hidup antar benua pada tahun terpilih. Kontrol metrik dapat beralih ke PDB per kapita. Saat satu benua dipilih, grafik menampilkan maksimal 10 negara dengan nilai tertinggi di benua tersebut. Sumbu nilai selalu dimulai dari nol. |
+| **Pie chart**  | Komposisi populasi antar benua pada tahun terpilih. Saat satu benua dipilih, tampil lima negara berpopulasi terbesar dan kategori negara lainnya bila ada. Legenda memuat persentase serta jumlah penduduk.                                                         |
 
 Warna benua konsisten di semua grafik dan tabel. Grafik memiliki tooltip; angka alternatif line dan bar chart dapat dibuka melalui “Lihat angka”. Ringkasan menampilkan jumlah negara, total populasi, rata-rata harapan hidup, dan perubahan rata-rata sejak 1952.
 
