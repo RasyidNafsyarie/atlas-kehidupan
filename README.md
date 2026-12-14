@@ -3,7 +3,7 @@
 Dashboard visualisasi data berbasis web untuk mengeksplorasi populasi, harapan hidup, dan PDB per kapita di berbagai negara. Dibuat menggunakan **HTML, CSS, JavaScript murni, dan Chart.js 4.4.8** untuk tugas individu Visualisasi Data Berbasis Web.
 
 - **Repository:** https://github.com/RasyidNafsyarie/atlas-kehidupan
-- **Deployment Vercel:** belum tersedia; proses deployment memerlukan sesi akun Vercel yang aktif. Bagian ini diperbarui setelah deployment berhasil diverifikasi.
+- **Deployment Vercel:** [https://atlas-kehidupan.vercel.app](https://atlas-kehidupan.vercel.app)
 
 ## Tujuan
 
@@ -69,11 +69,20 @@ Pengujian browser menggunakan Google Chrome yang terpasang. Jika Chrome tidak te
 
 Hasil validasi: **6 pengujian data dan 6 pengujian browser lulus**. Pemeriksaan mencakup jumlah observasi, agregasi, konservasi total populasi pie, nama negara berkoma, filter, pencarian, pengurutan, pagination, ekspor CSV, tautan filter langsung, tampilan 360px, dan pemulihan kegagalan dataset.
 
+Pengujian browser juga dijalankan langsung pada URL produksi Vercel. Untuk mengulanginya menggunakan PowerShell:
+
+```powershell
+$env:DASHBOARD_URL = "https://atlas-kehidupan.vercel.app"
+npm run test:browser
+```
+
+Jika `DASHBOARD_URL` tidak diatur, pengujian otomatis menggunakan server lokal.
+
 Pengujian tampilan dilakukan menggunakan Chrome desktop pada **1440 × 1000**, emulasi viewport iPhone 13 pada **390 × 664**, dan viewport sempit **360 × 800**. Pengujian emulasi bukan pengujian pada perangkat smartphone fisik. Sebelum mengumpulkan, buka URL deployment melalui smartphone dan periksa grafik, filter, gulir tabel, dan unduhan CSV.
 
 ## Screenshot
 
-Screenshot dibuat dari aplikasi yang berjalan melalui server lokal. Screenshot deployment publik dapat diperbarui setelah deployment tersedia.
+Screenshot dibuat dari aplikasi yang berjalan pada **URL produksi Vercel**, untuk tampilan desktop dan emulasi smartphone.
 
 ### Desktop
 
@@ -87,21 +96,17 @@ Screenshot tambahan: [`screenshots/dashboard-360px.png`](screenshots/dashboard-3
 
 ## Deployment GitHub dan Vercel
 
-Source code dan screenshot disimpan dalam repository GitHub di atas. Untuk deployment Vercel:
+Source code dan screenshot tersedia di [repository GitHub](https://github.com/RasyidNafsyarie/atlas-kehidupan). Aplikasi sudah diterbitkan menggunakan CLI resmi Vercel pada proyek **atlas-kehidupan** dan dapat diakses tanpa login di **[atlas-kehidupan.vercel.app](https://atlas-kehidupan.vercel.app)**.
 
-1. Masuk ke [Vercel](https://vercel.com/) dan pilih **Add New → Project**.
-2. Impor repository **RasyidNafsyarie/atlas-kehidupan**.
-3. Pilih **Framework Preset: Other**, root directory `./`, tanpa build command, dan output directory `.`. Konfigurasi dasar sudah tersedia di `vercel.json`.
-4. Klik **Deploy**, lalu buka URL produksi yang diberikan Vercel.
-5. Pastikan halaman dapat dibuka tanpa login melalui jendela privat dan smartphone, kemudian cantumkan URL aktual pada bagian awal README ini.
+Konfigurasi menggunakan **Framework Preset: Other**, root directory `./`, tanpa proses build, dan output directory `.` sesuai `vercel.json`. Dataset serta Chart.js disertakan dalam deployment. Akses publik halaman, CSV, dan JavaScript sudah diverifikasi, diikuti pengujian browser pada URL produksi.
 
-Alternatif melalui CLI yang sudah login:
+Untuk menerbitkan perubahan berikutnya dari komputer yang sudah login ke akun Vercel pemilik proyek:
 
 ```sh
-npx vercel --prod
+npx vercel deploy --prod --yes --project atlas-kehidupan --scope rasyidnafsyaries-projects
 ```
 
-Dokumentasi resmi: [deployment Vercel](https://vercel.com/docs/deployments).
+Deployment saat ini menggunakan CLI; push ke GitHub saja tidak otomatis memublikasikan perubahan. Sesudah deployment, periksa kembali URL publik melalui jendela privat dan smartphone. Dokumentasi resmi: [deployment Vercel](https://vercel.com/docs/deployments).
 
 ## Struktur proyek
 

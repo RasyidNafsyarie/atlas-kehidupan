@@ -23,6 +23,13 @@ test("dashboard, filter, pencarian, pengurutan, pagination dan CSV", async ({
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for (const id of ["line-chart", "bar-chart", "pie-chart"]) {
+      Chart.getChart(id).resize();
+      Chart.getChart(id).update("none");
+    }
+  });
   await page.screenshot({
     path: `screenshots/dashboard-${testInfo.project.name}.png`,
     fullPage: true,
